@@ -1,0 +1,26 @@
+[Unit]
+Description=CLI Bot (Discord → Docker terminal bridge)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=clibot
+Group=docker
+WorkingDirectory=/opt/cli-bot
+EnvironmentFile=/opt/cli-bot/.env
+ExecStart=/opt/cli-bot/venv/bin/python /opt/cli-bot/bot.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/cli-bot/bot.log
+StandardError=append:/var/log/cli-bot/bot.err.log
+
+# Hardening — tune if the dashboard or file features need more room
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/cli-bot
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

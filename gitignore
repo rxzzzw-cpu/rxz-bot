@@ -1,0 +1,12 @@
+# secrets / local config
+.env
+config.db
+schedules.json
+
+# python
+venv/
+__pycache__/
+*.pyc
+
+# logs
+*.log

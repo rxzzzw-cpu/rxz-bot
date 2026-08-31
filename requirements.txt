@@ -1,0 +1,10 @@
+discord.py>=2.4.0
+docker>=7.0.0
+pyte>=0.8.1
+Pillow>=10.0.0
+python-dotenv>=1.0.0
+
+# ── Optional (Phase 4) ──
+openai>=1.30.0        # /suggest (falls back to local heuristics)
+fastapi>=0.110.0      # dashboard (only if ENABLE_DASHBOARD=true)
+uvicorn>=0.29.0       # dashboard (only if ENABLE_DASHBOARD=true)
